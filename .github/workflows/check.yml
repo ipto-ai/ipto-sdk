@@ -3,6 +3,14 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  powershell:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: ./languages/powershell/tests/Client.Tests.ps1
+      - shell: powershell
+        run: ./tests/install.ps1
   native:
     runs-on: ubuntu-24.04
     steps:
@@ -26,6 +34,8 @@ jobs:
           - { dir: languages/kotlin, test: 'gradle test' }
           - { dir: languages/csharp, test: 'dotnet run --project tests' }
           - { dir: languages/swift, test: 'swift test' }
+          - { dir: languages/dart, test: 'dart test/client_test.dart' }
+          - { dir: languages/elixir, test: 'mix test' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,5 +50,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
+      - if: matrix.dir == 'languages/dart'
+        uses: dart-lang/setup-dart@v1
+      - if: matrix.dir == 'languages/elixir'
+        uses: erlef/setup-beam@v1
+        with:
+          otp-version: '27'
+          elixir-version: '1.18'
       - working-directory: ${{ matrix.dir }}
         run: ${{ matrix.test }}
