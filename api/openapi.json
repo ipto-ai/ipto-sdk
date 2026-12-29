@@ -1,0 +1,1990 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "IPTO Network Supplier API",
+    "version": "1.0.0-rc.1",
+    "description": "Production rollout pending. Public device clients only. POST requires a JSON object, at most 16384 bytes. String limits are enforced in UTF-16 code units. Treat returned IDs as opaque."
+  },
+  "servers": [
+    {
+      "url": "https://network.ipto.ai/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "deviceBearer": []
+    }
+  ],
+  "paths": {
+    "/auth/device": {
+      "post": {
+        "operationId": "startDevice",
+        "summary": "Start interactive device authorization",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceStart"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Start interactive device authorization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceChallenge"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadDevice"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/JsonRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/SlowDown"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/auth/token": {
+      "post": {
+        "operationId": "pollDevice",
+        "summary": "Exchange an approved device code once",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DevicePoll"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Exchange an approved device code once",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceToken"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadPoll"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/JsonRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/SlowDown"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "summary": "Revoke this device token; send {}",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogoutInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Revoke this device token; send {}",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoutResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadLogout"
+          },
+          "401": {
+            "$ref": "#/components/responses/SignIn"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/JsonRequired"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "getAccount",
+        "summary": "Read current identity, membership, capabilities and vocabulary",
+        "responses": {
+          "200": {
+            "description": "Read current identity, membership, capabilities and vocabulary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/SignIn"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/profile": {
+      "get": {
+        "operationId": "getProfile",
+        "summary": "Read the organization profile and improvement tips",
+        "responses": {
+          "200": {
+            "description": "Read the organization profile and improvement tips",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/SignIn"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/listings": {
+      "get": {
+        "operationId": "listListings",
+        "summary": "List organization listings",
+        "responses": {
+          "200": {
+            "description": "List organization listings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Listing"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/SignIn"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createListing",
+        "summary": "Create a draft",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListingInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Create a draft",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadListing"
+          },
+          "401": {
+            "$ref": "#/components/responses/SignIn"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/JsonRequired"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/listings/{id}/submit": {
+      "post": {
+        "operationId": "submitListing",
+        "summary": "Submit an unchanged, complete draft after user review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Opaque resource ID, not the display reference.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Submit an unchanged, complete draft after user review",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadSubmission"
+          },
+          "401": {
+            "$ref": "#/components/responses/SignIn"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "409": {
+            "$ref": "#/components/responses/ListingConflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/JsonRequired"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/requests": {
+      "get": {
+        "operationId": "listRequests",
+        "summary": "List visible open requests",
+        "responses": {
+          "200": {
+            "description": "List visible open requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RequestCard"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/SignIn"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/requests/{id}": {
+      "get": {
+        "operationId": "getRequest",
+        "summary": "Read a visible request",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Opaque resource ID, not the display reference.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read a visible request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/SignIn"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/requests/{id}/respond": {
+      "post": {
+        "operationId": "respondToRequest",
+        "summary": "Send one response per organization without overwriting",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Opaque resource ID, not the display reference.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResponseInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Send one response per organization without overwriting",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SentResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/SignIn"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          },
+          "409": {
+            "$ref": "#/components/responses/ResponseConflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/JsonRequired"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/responses": {
+      "get": {
+        "operationId": "listResponses",
+        "summary": "List organization responses, newest first",
+        "responses": {
+          "200": {
+            "description": "List organization responses, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SupplierResponse"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/SignIn"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/offers": {
+      "get": {
+        "operationId": "listOffers",
+        "summary": "List offers, newest first",
+        "responses": {
+          "200": {
+            "description": "List offers, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Offer"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/SignIn"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/orders": {
+      "get": {
+        "operationId": "listOrders",
+        "summary": "List non-draft supply orders, newest first",
+        "responses": {
+          "200": {
+            "description": "List non-draft supply orders, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SupplyOrder"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/SignIn"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/drives": {
+      "get": {
+        "operationId": "listDrives",
+        "summary": "List drive invitations, newest first; empty when unavailable",
+        "responses": {
+          "200": {
+            "description": "List drive invitations, newest first; empty when unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Drive"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/SignIn"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "deviceBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Device access token. Expires after 30 days or 12 hours idle."
+      }
+    },
+    "schemas": {
+      "DeviceStart": {
+        "type": "object",
+        "properties": {
+          "client": {
+            "type": "string",
+            "enum": [
+              "ipto-sdk",
+              "ipto-network",
+              "dmt",
+              "rl-studio",
+              "dmt-cli",
+              "ipto-cli",
+              "rl-studio-cli"
+            ],
+            "description": "Use ipto-sdk for external integrations. ipto-network is reserved for the native Rust SDK. Other identifiers belong to first-party apps."
+          }
+        },
+        "required": [
+          "client"
+        ]
+      },
+      "DeviceChallenge": {
+        "type": "object",
+        "properties": {
+          "device_code": {
+            "type": "string",
+            "minLength": 43,
+            "maxLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          },
+          "user_code": {
+            "type": "string",
+            "pattern": "^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$"
+          },
+          "verification_uri": {
+            "type": "string",
+            "format": "uri",
+            "description": "Verify https://network.ipto.ai/connect before presenting the code."
+          },
+          "expires_in": {
+            "type": "integer",
+            "minimum": 1,
+            "examples": [
+              900
+            ],
+            "description": "Seconds until expiry."
+          },
+          "interval": {
+            "type": "integer",
+            "minimum": 1,
+            "examples": [
+              5
+            ],
+            "description": "Minimum seconds between polls."
+          }
+        },
+        "required": [
+          "device_code",
+          "user_code",
+          "verification_uri",
+          "expires_in",
+          "interval"
+        ]
+      },
+      "DevicePoll": {
+        "type": "object",
+        "properties": {
+          "device_code": {
+            "type": "string",
+            "minLength": 43,
+            "maxLength": 43
+          }
+        },
+        "required": [
+          "device_code"
+        ]
+      },
+      "DeviceToken": {
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "minLength": 43,
+            "maxLength": 43,
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          },
+          "token_type": {
+            "type": "string",
+            "enum": [
+              "Bearer"
+            ]
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "access_token",
+          "token_type",
+          "expires_at"
+        ]
+      },
+      "LogoutInput": {
+        "type": "object",
+        "properties": {}
+      },
+      "LogoutResult": {
+        "type": "object",
+        "properties": {
+          "signed_out": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "signed_out"
+        ]
+      },
+      "SupplierUser": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "status"
+        ]
+      },
+      "Membership": {
+        "type": "object",
+        "properties": {
+          "org_id": {
+            "type": "string"
+          },
+          "org_name": {
+            "type": "string"
+          },
+          "org_status": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "admin",
+              "signer",
+              "data_steward",
+              "member"
+            ]
+          }
+        },
+        "required": [
+          "org_id",
+          "org_name",
+          "org_status",
+          "role"
+        ]
+      },
+      "Vocabulary": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Accepted keys mapped to display labels."
+          },
+          "modality": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Accepted keys mapped to display labels."
+          },
+          "regions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Accepted keys mapped to display labels."
+          },
+          "languages": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Accepted keys mapped to display labels."
+          },
+          "rights_basis": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Accepted keys mapped to display labels."
+          },
+          "personal_data": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Accepted keys mapped to display labels."
+          }
+        },
+        "required": [
+          "kind",
+          "modality",
+          "regions",
+          "languages",
+          "rights_basis",
+          "personal_data"
+        ]
+      },
+      "Account": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/SupplierUser"
+          },
+          "member": {
+            "$ref": "#/components/schemas/Membership"
+          },
+          "vocab": {
+            "$ref": "#/components/schemas/Vocabulary"
+          },
+          "can_list": {
+            "type": "boolean"
+          },
+          "can_respond": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "user",
+          "member",
+          "vocab",
+          "can_list",
+          "can_respond"
+        ]
+      },
+      "Profile": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "modalities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "tips": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "country",
+          "modalities",
+          "regions",
+          "languages",
+          "score",
+          "tips"
+        ]
+      },
+      "ListingInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "volume": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "volume_unit": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "dataset",
+              "service",
+              "rl_environment",
+              "workforce"
+            ]
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "text",
+              "speech",
+              "music",
+              "image",
+              "video",
+              "medical_imaging",
+              "clinical",
+              "genomics",
+              "sensor",
+              "geospatial",
+              "tabular",
+              "code",
+              "multimodal",
+              "trajectories",
+              "human_feedback",
+              "other"
+            ]
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "south_asia",
+                "southeast_asia",
+                "east_asia",
+                "middle_east",
+                "africa",
+                "europe",
+                "north_america",
+                "latin_america",
+                "oceania",
+                "global"
+              ]
+            }
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "en",
+                "hi",
+                "bn",
+                "ta",
+                "te",
+                "mr",
+                "kn",
+                "ml",
+                "gu",
+                "pa",
+                "ur",
+                "ar",
+                "fa",
+                "tr",
+                "id",
+                "ms",
+                "th",
+                "vi",
+                "tl",
+                "zh",
+                "ja",
+                "ko",
+                "fr",
+                "de",
+                "es",
+                "pt",
+                "ru",
+                "sw",
+                "hr",
+                "nl",
+                "it",
+                "pl",
+                "other"
+              ]
+            }
+          },
+          "rights_basis": {
+            "type": "string",
+            "enum": [
+              "owned",
+              "licensed",
+              "consented",
+              "public_terms",
+              "mixed",
+              "unsure"
+            ]
+          },
+          "personal_data": {
+            "type": "string",
+            "enum": [
+              "none",
+              "deidentified",
+              "personal"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "modality"
+        ],
+        "additionalProperties": false
+      },
+      "Listing": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "modality": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rights_basis": {
+            "type": "string"
+          },
+          "personal_data": {
+            "type": "string"
+          },
+          "volume": {
+            "type": "string"
+          },
+          "volume_unit": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "summary",
+          "modality",
+          "status",
+          "regions",
+          "languages",
+          "rights_basis",
+          "personal_data",
+          "volume",
+          "volume_unit",
+          "updated_at"
+        ]
+      },
+      "DraftResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ]
+      },
+      "SubmitInput": {
+        "type": "object",
+        "properties": {
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Copy the exact timestamp string from the reviewed draft without reformatting."
+          }
+        },
+        "required": [
+          "updated_at"
+        ]
+      },
+      "SubmitResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "submitted"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ]
+      },
+      "RequestCard": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "modality": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "closes_on": {
+            "type": "string"
+          },
+          "fit": {
+            "type": "string",
+            "enum": [
+              "Strong match",
+              "Some match",
+              "Sent to you",
+              "Previous activity"
+            ]
+          },
+          "targeted": {
+            "type": "boolean"
+          },
+          "responded": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "ref",
+          "title",
+          "kind",
+          "modality",
+          "status",
+          "regions",
+          "languages",
+          "closes_on",
+          "fit",
+          "targeted",
+          "responded"
+        ]
+      },
+      "RequestDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "modality": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "closes_on": {
+            "type": "string"
+          },
+          "fit": {
+            "type": "string",
+            "enum": [
+              "Strong match",
+              "Some match",
+              "Sent to you",
+              "Previous activity"
+            ]
+          },
+          "targeted": {
+            "type": "boolean"
+          },
+          "responded": {
+            "type": "boolean"
+          },
+          "brief": {
+            "type": "string"
+          },
+          "budget_note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ref",
+          "title",
+          "kind",
+          "modality",
+          "status",
+          "regions",
+          "languages",
+          "closes_on",
+          "fit",
+          "targeted",
+          "responded",
+          "brief",
+          "budget_note"
+        ]
+      },
+      "ResponseInput": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "default": null
+          },
+          "price_unit": {
+            "type": "string",
+            "maxLength": 40,
+            "default": ""
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "SGD",
+              "INR",
+              "EUR",
+              "AED",
+              "SAR"
+            ],
+            "default": "USD"
+          },
+          "listing_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "An organization listing that has not been rejected."
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "SentResult": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "sent"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "status"
+        ]
+      },
+      "SupplierResponse": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "listing_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "price": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "price_unit": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "ref",
+          "request_id",
+          "status",
+          "note",
+          "listing_id",
+          "price",
+          "price_unit",
+          "currency"
+        ]
+      },
+      "Offer": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "price_unit": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "expires_on": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "title",
+          "scope",
+          "quantity",
+          "price",
+          "price_unit",
+          "currency",
+          "status",
+          "expires_on"
+        ]
+      },
+      "SupplyOrder": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "price_unit": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "deliver_by": {
+            "type": "string"
+          },
+          "permitted_use": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "title",
+          "scope",
+          "quantity",
+          "price",
+          "price_unit",
+          "currency",
+          "status",
+          "deliver_by",
+          "permitted_use"
+        ]
+      },
+      "Drive": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "spec": {
+            "type": "string"
+          },
+          "modality": {
+            "type": "string"
+          },
+          "closes_on": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "rate": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "title",
+          "spec",
+          "modality",
+          "closes_on",
+          "unit",
+          "rate",
+          "currency",
+          "status",
+          "answer"
+        ]
+      },
+      "SignInError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "sign_in"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "ForbiddenError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "no_business",
+              "not_checked",
+              "not_seller",
+              "not_supplier",
+              "role",
+              "business_paused",
+              "terms",
+              "no_rule"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "MissingError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "not_found"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "ListingConflictError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "refresh_listing",
+              "review_on_web"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "ResponseConflictError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "closed",
+              "refresh_response"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "TooLargeError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "too_large"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "JsonRequiredError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "json_required"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "SlowDownError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "slow_down"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "ServerErrorError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "server_error"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "BadDeviceError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "invalid_json",
+              "invalid_object",
+              "invalid_client"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "BadPollError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "invalid_json",
+              "invalid_object",
+              "invalid_code",
+              "expired_token",
+              "authorization_pending"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "BadLogoutError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "invalid_json",
+              "invalid_object"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "BadListingError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "invalid_json",
+              "invalid_object",
+              "invalid_listing"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "BadSubmissionError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "invalid_json",
+              "invalid_object",
+              "incomplete_listing"
+            ]
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "name",
+                "summary",
+                "modality",
+                "regions or languages",
+                "rights basis",
+                "personal data"
+              ]
+            }
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "BadResponseError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "invalid_json",
+              "invalid_object",
+              "invalid_response"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    },
+    "responses": {
+      "SignIn": {
+        "description": "sign_in",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SignInError"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "no_business, not_checked, not_seller, not_supplier, role, business_paused, terms, no_rule",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ForbiddenError"
+            }
+          }
+        }
+      },
+      "Missing": {
+        "description": "not_found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/MissingError"
+            }
+          }
+        }
+      },
+      "ListingConflict": {
+        "description": "refresh_listing, review_on_web",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ListingConflictError"
+            }
+          }
+        }
+      },
+      "ResponseConflict": {
+        "description": "closed, refresh_response",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ResponseConflictError"
+            }
+          }
+        }
+      },
+      "TooLarge": {
+        "description": "too_large",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TooLargeError"
+            }
+          }
+        }
+      },
+      "JsonRequired": {
+        "description": "json_required",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/JsonRequiredError"
+            }
+          }
+        }
+      },
+      "SlowDown": {
+        "description": "slow_down",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SlowDownError"
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "server_error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ServerErrorError"
+            }
+          }
+        }
+      },
+      "BadDevice": {
+        "description": "invalid_json, invalid_object, invalid_client",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BadDeviceError"
+            }
+          }
+        }
+      },
+      "BadPoll": {
+        "description": "invalid_json, invalid_object, invalid_code, expired_token, authorization_pending",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BadPollError"
+            }
+          }
+        }
+      },
+      "BadLogout": {
+        "description": "invalid_json, invalid_object",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BadLogoutError"
+            }
+          }
+        }
+      },
+      "BadListing": {
+        "description": "invalid_json, invalid_object, invalid_listing",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BadListingError"
+            }
+          }
+        }
+      },
+      "BadSubmission": {
+        "description": "invalid_json, invalid_object, incomplete_listing",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BadSubmissionError"
+            }
+          }
+        }
+      },
+      "BadResponse": {
+        "description": "invalid_json, invalid_object, invalid_response",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BadResponseError"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title">
+  <title id="title">IPTO SDK — Rust, language bindings and OpenAPI</title>
+  <defs>
+    <radialGradient id="sky" cx=".75" cy=".48" r=".7">
+      <stop stop-color="#5738b6"/><stop offset=".47" stop-color="#221954"/><stop offset="1" stop-color="#100e27"/>
+    </radialGradient>
+    <linearGradient id="violet" x2=".8" y2="1"><stop stop-color="#9876ff"/><stop offset="1" stop-color="#4631cf"/></linearGradient>
+    <linearGradient id="edge"><stop stop-color="#9271ff"/><stop offset=".49" stop-color="#4520bc"/><stop offset=".51" stop-color="#a589ff"/><stop offset="1" stop-color="#573bd7"/></linearGradient>
+    <linearGradient id="glass" x2=".9" y2=".6"><stop stop-color="#87ffdf"/><stop offset=".54" stop-color="#3287a6"/><stop offset="1" stop-color="#66efd8"/></linearGradient>
+    <pattern id="mesh" width="96" height="50" patternUnits="userSpaceOnUse">
+      <path d="M0 25 48 0 96 25 48 50Z" fill="none" stroke="#bbabff" opacity=".17"/>
+      <circle cx="48" r="2" fill="#d9ceff" opacity=".55"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".64" stop-color="white"/></linearGradient>
+    <mask id="right"><rect x="485" width="715" height="400" fill="url(#fade)"/></mask>
+    <path id="plate" d="M-150-9 -18-78Q0-87 18-78L150-9Q167 0 150 9L18 78Q0 87-18 78L-150 9Q-167 0-150-9Z"/>
+    <path id="rim" d="M-158.5 0V15Q-158 20-150 24L-18 93Q0 102 18 93L150 24Q158 20 158.5 15V0Z"/>
+    <g id="trace" fill="none" stroke="#9a85ff" stroke-width="2">
+      <path d="M-85 0-210 65V94L-360 172M-105-7-270 79H-312L-435 143M-85-49-215-117H-260L-435-208"/>
+      <path d="M-192 116-243 143M-278 79H-308M-210-114-164-90" stroke="#81f4d4" stroke-width="4"/>
+      <g fill="#81f4d4" stroke="#254368" stroke-width="4"><circle cx="-270" cy="79" r="6"/><circle cx="-210" cy="94" r="6"/><circle cx="-260" cy="-117" r="6"/></g>
+    </g>
+  </defs>
+  <rect width="1200" height="400" rx="26" fill="url(#sky)"/>
+  <g mask="url(#right)">
+    <rect width="1200" height="400" rx="26" fill="url(#mesh)"/>
+    <g transform="translate(891 208)"><use xlink:href="#trace"/><use xlink:href="#trace" transform="scale(-1 1)"/></g>
+  </g>
+  <g transform="translate(891 259)" stroke-linejoin="round">
+    <use xlink:href="#plate" transform="translate(0 16) scale(1.24)" stroke="#81f4d4" stroke-dasharray="4 7" fill="none" opacity=".65"/>
+    <use xlink:href="#rim" fill="url(#glass)"/>
+    <use xlink:href="#plate" fill="#226084" stroke="#9cffe5" stroke-width="3"/>
+    <use xlink:href="#plate" transform="scale(.89)" fill="#153856" stroke="#81f4d4"/>
+    <path d="M-111-56V-121M111-56V-121M0 79V-42M-111 28V-92M111 28V-92" stroke="#b6fff3" stroke-width="2" stroke-dasharray="5 5"/>
+    <g transform="translate(0 -63)">
+      <use xlink:href="#rim" fill="url(#edge)"/>
+      <use xlink:href="#plate" fill="#403494" stroke="#c8baff" stroke-width="3"/>
+      <use xlink:href="#plate" transform="scale(.88)" fill="none" stroke="#af9bff" stroke-width="6" stroke-dasharray="3 9"/>
+    </g>
+    <g transform="translate(0 -126)">
+      <use xlink:href="#rim" fill="url(#edge)"/>
+      <use xlink:href="#plate" fill="url(#violet)" stroke="#ede7ff" stroke-width="3"/>
+      <use xlink:href="#plate" transform="scale(.9)" fill="none" stroke="#c2afff"/>
+      <path d="M-45-19-82 0-45 19M45-19 82 0 45 19M20-30-20 30" fill="none" stroke="white" stroke-linecap="round" stroke-width="11"/>
+    </g>
+  </g>
+  <g transform="translate(72 68)">
+    <rect width="64" height="64" rx="18" fill="url(#violet)"/>
+    <path fill="#fff" d="m9 22 23-12 23 12-23 12z"/>
+    <path fill="#d9d2ff" d="m9 32 6-3 17 9 17-9 6 3-23 12z"/>
+    <path fill="#81f4d4" d="m9 42 6-3 17 9 17-9 6 3-23 12z"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="66" y="251" fill="white" font-size="106" font-weight="700" letter-spacing="-5">IPTO <tspan fill="#81f4d4">SDK</tspan></text>
+    <text x="72" y="317" font-size="32" fill="#d9d2ff">Rust · Language bindings · OpenAPI</text>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "name": "@ipto-ai/network",
+  "version": "0.1.0",
+  "description": "JavaScript and TypeScript client for the IPTO Network CLI",
+  "type": "module",
+  "types": "./index.d.ts",
+  "exports": {
+    "types": "./index.d.ts",
+    "import": "./index.js"
+  },
+  "files": ["index.js", "index.d.ts"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/client.test.js" }
+}

@@ -1,0 +1,44 @@
+name: SDK checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo fmt --all --check
+      - run: cargo test --locked
+      - run: cargo run --locked --example preview
+  clients:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { dir: ., test: 'node api/check.mjs && sh tests/install.sh' }
+          - { dir: languages/python, test: 'python3 -m unittest discover -s tests' }
+          - { dir: languages/javascript, test: 'npm test && tsc --noEmit --strict --target ES2022 index.d.ts' }
+          - { dir: languages/php, test: 'php tests/client.php' }
+          - { dir: languages/ruby, test: 'ruby test/client_test.rb' }
+          - { dir: languages/go, test: 'go test ./...' }
+          - { dir: languages/java, test: 'mvn -B test' }
+          - { dir: languages/kotlin, test: 'gradle test' }
+          - { dir: languages/csharp, test: 'dotnet run --project tests' }
+          - { dir: languages/swift, test: 'swift test' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: matrix.dir == 'languages/kotlin' || matrix.dir == 'languages/java'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - if: matrix.dir == 'languages/kotlin'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - working-directory: ${{ matrix.dir }}
+        run: ${{ matrix.test }}

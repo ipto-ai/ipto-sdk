@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="446" viewBox="0 0 1200 446" role="img" aria-labelledby="title">
+  <title id="title">Rust example: create a local Preview for 100 fictional invoice records and print the payload without calling confirm.</title>
+  <rect width="1200" height="446" rx="24" fill="#100e27"/>
+  <path d="M0 24Q0 0 24 0H1176Q1200 0 1200 24V75H0Z" fill="#25204b"/>
+  <path d="m51 26-12 11 12 11m22-22 12 11-12 11m-7-25-9 28" fill="none" stroke="#81f4d4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Arial, sans-serif" font-size="26" font-weight="700">
+    <text x="110" y="47" fill="white">examples/preview.rs</text>
+    <text x="1152" y="47" text-anchor="end" fill="#81f4d4">Local preview</text>
+  </g>
+  <g font-family="Consolas, 'Liberation Mono', monospace" font-size="28" fill="#eeeaff">
+    <text x="42" y="133"><tspan fill="#c1abff">let</tspan> preview = ipto_sdk::<tspan fill="#ffca8b">Preview</tspan>::draft(serde_json::<tspan fill="#c1abff">json!</tspan>({</text>
+    <g fill="#81f4d4">
+      <text x="110" y="171">"name": "Fictional invoices",</text>
+      <text x="110" y="209">"kind": "dataset",</text>
+      <text x="110" y="247">"modality": "tabular",</text>
+      <text x="110" y="285">"volume": "100",</text>
+      <text x="110" y="323">"volume_unit": "records"</text>
+    </g>
+    <text x="42" y="361">}))?;</text>
+    <text x="42" y="399"><tspan fill="#c1abff">println!</tspan>(<tspan fill="#81f4d4">"{}"</tspan>, preview.payload());</text>
+  </g>
+</svg>
