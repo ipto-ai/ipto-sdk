@@ -32,6 +32,8 @@ The [example](examples/preview.rs) creates a listing preview in memory. It never
 
 ## Choose an integration
 
+Connecting a trusted assistant without a local executable? See the [hosted MCP setup](https://github.com/ipto-ai/ipto-network/blob/main/docs/mcp.md) for read-only supplier access after rollout.
+
 ![Applications connect through native Rust or local CLI bindings. A supplier reviews metadata before sending it to IPTO.](docs/images/connection.svg)
 
 | Your system | Start here |
