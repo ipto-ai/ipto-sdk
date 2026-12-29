@@ -1,0 +1,17 @@
+[package]
+name = "ipto-sdk"
+version = "0.1.0"
+edition = "2024"
+description = "Supplier integration for the IPTO data marketplace"
+repository = "https://github.com/ipto-ai/ipto-sdk"
+license = "MIT"
+include = ["src/lib.rs", "src/network.rs", "examples/*.rs", "Cargo.toml", "README.md", "LICENSE"]
+
+[dependencies]
+keyring = { version = "3.6", features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust", "vendored"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "native-tls"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
